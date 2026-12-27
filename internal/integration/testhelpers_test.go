@@ -9,6 +9,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"runtime"
 	"testing"
 	"time"
 
@@ -185,4 +186,12 @@ func setupEnv(t *testing.T) *testEnv {
 	})
 
 	return env
+}
+
+// executable adds an extension to the binary file name for users testing on Windows
+func executable(name string) string {
+	if runtime.GOOS == "windows" {
+		name += ".exe"
+	}
+	return name
 }

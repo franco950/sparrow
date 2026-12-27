@@ -1,3 +1,5 @@
 # Generated from api/openapi.yaml (make client-python); checked in because the
 # e2e suite imports it.
 e2e/client/** linguist-generated=true
+api/openapi.yaml                     text eol=lf
+pkg/signature/testdata/vectors.json  text eol=lf

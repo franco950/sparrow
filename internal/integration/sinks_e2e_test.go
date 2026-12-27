@@ -110,7 +110,7 @@ func freePort(t *testing.T) int {
 func startSinksBinary(t *testing.T, ctx context.Context, configYAML string) (baseURL string) {
 	t.Helper()
 	dir := t.TempDir()
-	bin := filepath.Join(dir, "sparrow-sinks")
+	bin := executable(filepath.Join(dir, "sparrow-sinks"))
 	build := exec.CommandContext(ctx, "go", "build", "-o", bin, "github.com/sarathsp06/sparrow/satellites/sparrow-sinks")
 	build.Stderr = os.Stderr
 	require.NoError(t, build.Run(), "build sparrow-sinks")

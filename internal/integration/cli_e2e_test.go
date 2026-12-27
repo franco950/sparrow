@@ -24,7 +24,7 @@ import (
 // buildCLI compiles satellites/sparrow into a temp dir and returns the binary path.
 func buildCLI(t *testing.T) string {
 	t.Helper()
-	bin := filepath.Join(t.TempDir(), "sparrow")
+	bin := executable(filepath.Join(t.TempDir(), "sparrow"))
 	cmd := exec.Command("go", "build", "-o", bin, "github.com/sarathsp06/sparrow/satellites/sparrow")
 	out, err := cmd.CombinedOutput()
 	require.NoError(t, err, "go build satellites/sparrow: %s", out)

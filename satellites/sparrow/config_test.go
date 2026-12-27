@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -61,6 +62,9 @@ func TestResolveConfigDefaults(t *testing.T) {
 }
 
 func TestSaveConfigPermissions(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("skipping Unix permission test on Windows")
+	}
 	t.Setenv("SPARROW_CONFIG", filepath.Join(t.TempDir(), "sub", "config.yaml"))
 	path, err := saveConfig(config{ServerURL: "http://x", Consumer: "n"})
 	if err != nil {
